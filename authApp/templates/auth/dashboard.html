@@ -1,0 +1,17 @@
+<div class="container">
+    {% extends "master/base.html" %}
+    {% block content %}
+  <div class="responsive-form">
+        <h3 class="message">{% include 'master/messages.html' %}</h3>
+        <h2>Wellcome Mr. <span class="name">{{user.full_name}}</span> to your Dashboard</h2><br>
+        <h3>User Information:</h3>
+        <p><strong>User Name:</strong> {{user.username}}</p>
+        <p><strong>Full Name:</strong> {{user.full_name}}</p>  
+        <p><strong>Email:</strong> {{user.email}}</p>
+        <p><strong>Age:</strong> {{user.age}}</p>
+        <p><strong>Phone:</strong> {{user.phone}}</p>
+        <p><strong>User Role:</strong> {{user.user_role}}</p>
+        <h2><a class="out" href="{% url 'logout' %}">Logout</a></h2>    
+  </div>
+  {% endblock %}
+</div>

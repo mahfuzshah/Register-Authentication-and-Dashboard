@@ -1,0 +1,42 @@
+<div class="container">
+  {% extends 'master/base.html' %}
+  {% block content %}
+  <div class="responsive-form">
+        <h1>Register Account</h1>
+        <h3 class="message">{% include 'master/messages.html' %}</h3>
+    <form action="" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+      <label for="fname">User Name:</label>
+      <input type="text" id="fname" name="username" placeholder="Your User name" />
+
+      <label for="fname">Full Name:</label>
+      <input type="text" id="fname" name="full_name" placeholder="Your Full name" />
+
+      <label for="lname">Email:</label>
+      <input type="email" id="lname" name="email" placeholder="Your Email" />
+
+      <label for="lname">Password:</label>
+      <input type="password" id="lname" name="password" placeholder="Your Password" />
+
+      <label for="lname">Confirm Password:</label>
+      <input type="password" id="lname" name="confirm_password" placeholder="Confirm Password" />
+
+      <label for="fname">Your Age:</label>
+      <input type="number" id="fname" name="age" placeholder="Your Age" />
+
+      <label for="fname">Your Phone:</label>
+      <input type="text" id="fname" name="phone" placeholder="Your Phone" />
+
+      <label for="country">User Role:</label>
+      <select id="country" name="user_role">
+        <option value="">-- Select User --</option>
+        <option value="Teacher">Teacher</option>
+        <option value="Student">Student</option>
+      </select>
+
+      <input type="submit" value="Submit" />
+      <h3>Already An Account <a class="out2" href="{% url 'login' %}">Login</a></h3>
+    </form>
+  </div>
+  {% endblock %}
+</div>
